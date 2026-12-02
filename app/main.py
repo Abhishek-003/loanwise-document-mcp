@@ -1,7 +1,8 @@
 
 from fastapi import FastAPI
-from app.config import settings
+
 from app.api.routes.health import router as health_router
+from app.config import settings
 from app.mcp.server import mcp
 
 app = FastAPI(title=settings.APP_NAME)
