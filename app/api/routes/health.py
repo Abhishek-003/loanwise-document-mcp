@@ -5,7 +5,4 @@ router = APIRouter()
 
 @router.get("/health")
 def health_check():
-    return {
-        "status": "healthy",
-        "service": "loanwise-document-mcp"
-    }
+    return {"status": "healthy", "service": "loanwise-document-mcp"}
