@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from app.database.models import Document
@@ -26,15 +25,11 @@ def create_document(
 
 
 def get_document(db: Session, document_id: int):
-    return db.query(Document).filter(
-        Document.id == document_id
-    ).first()
+    return db.query(Document).filter(Document.id == document_id).first()
 
 
 def list_documents(db: Session, application_id: str):
-    return db.query(Document).filter(
-        Document.application_id == application_id
-    ).all()
+    return db.query(Document).filter(Document.application_id == application_id).all()
 
 
 def delete_document(db: Session, document_id: int):

@@ -6,9 +6,7 @@ from app.database.session import engine
 def main():
     try:
         with engine.connect() as connection:
-            result = connection.execute(
-                text("SELECT current_database(), current_user")
-            )
+            result = connection.execute(text("SELECT current_database(), current_user"))
 
             database, user = result.fetchone()
 

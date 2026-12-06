@@ -11,9 +11,8 @@ conf = {
     "password": settings.DB_PASSWORD,
 }
 
-DATABASE_URL = (
-    "postgresql+psycopg://{user}:{password}@{host}:{port}/{database}"
-    .format(**conf)
+DATABASE_URL = "postgresql+psycopg://{user}:{password}@{host}:{port}/{database}".format(
+    **conf
 )
 
 engine = create_engine(
