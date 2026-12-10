@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from app.database.models import Document, DocumentPage
@@ -8,11 +7,7 @@ def get_document_for_processing(
     db: Session,
     document_id: int,
 ) -> Document | None:
-    return (
-        db.query(Document)
-        .filter(Document.id == document_id)
-        .first()
-    )
+    return db.query(Document).filter(Document.id == document_id).first()
 
 
 def update_document_status(
@@ -32,11 +27,10 @@ def save_extracted_pages(
     try:
         # Remove previously extracted pages.
         # This makes reprocessing safe from duplicate page records.
-        db.query(DocumentPage).filter(
-            DocumentPage.document_id == document_id
-        ).delete(synchronize_session=False)
+        db.query(DocumentPage).filter(DocumentPage.document_id == document_id).delete(
+            synchronize_session=False
+        )
 
-        
         page_records = [
             DocumentPage(
                 document_id=document_id,
@@ -47,7 +41,6 @@ def save_extracted_pages(
             )
             for page in pages
         ]
-
 
         db.add_all(page_records)
         db.commit()

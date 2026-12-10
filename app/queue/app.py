@@ -12,11 +12,7 @@ DATABASE_URL = (
     f"{settings.DB_NAME}"
 )
 
-app = procrastinate.App(
-    connector=procrastinate.PsycopgConnector(
-        conninfo=DATABASE_URL
-    )
-)
+app = procrastinate.App(connector=procrastinate.PsycopgConnector(conninfo=DATABASE_URL))
 
 # Register tasks after app exists to avoid a circular import.
 importlib.import_module("app.workers.document_worker")

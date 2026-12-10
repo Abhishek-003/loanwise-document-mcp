@@ -1,4 +1,3 @@
-
 import asyncio
 
 import boto3
@@ -40,17 +39,14 @@ class S3StorageService:
                 self.bucket_name,
                 storage_path,
                 ExtraArgs={
-                    "ContentType": file.content_type
-                    or "application/octet-stream"
+                    "ContentType": file.content_type or "application/octet-stream"
                 },
             )
 
             return storage_path
 
         except ClientError as exc:
-            raise RuntimeError(
-                f"S3 upload failed: {exc}"
-            ) from exc
+            raise RuntimeError(f"S3 upload failed: {exc}") from exc
 
     async def delete_file(
         self,
@@ -68,9 +64,7 @@ class S3StorageService:
             )
 
         except ClientError as exc:
-            raise RuntimeError(
-                f"S3 deletion failed: {exc}"
-            ) from exc
+            raise RuntimeError(f"S3 deletion failed: {exc}") from exc
 
     async def generate_download_url(
         self,
@@ -93,11 +87,8 @@ class S3StorageService:
             )
 
         except ClientError as exc:
-            raise RuntimeError(
-                f"Presigned URL generation failed: {exc}"
-            ) from exc
+            raise RuntimeError(f"Presigned URL generation failed: {exc}") from exc
 
-    
     async def download_file(
         self,
         storage_path: str,
@@ -112,22 +103,17 @@ class S3StorageService:
                 Key=storage_path,
             )
 
-            
             # S3 returns the file content as a streaming body(Stream of binary data).
             # This reads the actual file content into Python as bytes.
             # The result is binary PDF data, not a string
             return response["Body"].read()
-        
 
         try:
             return await asyncio.to_thread(_download)
 
         except ClientError as exc:
-            raise RuntimeError(
-                f"S3 download failed: {exc}"
-            ) from exc
+            raise RuntimeError(f"S3 download failed: {exc}") from exc
 
-    
     async def generate_upload_url(
         self,
         storage_path: str,
@@ -156,7 +142,6 @@ class S3StorageService:
                 f"Presigned upload URL generation failed: {exc}"
             ) from exc
 
-    
     async def get_object_metadata(
         self,
         storage_path: str,
@@ -177,19 +162,12 @@ class S3StorageService:
             return await asyncio.to_thread(_head_object)
 
         except ClientError as exc:
-            error_code = exc.response.get(
-                "Error", {}
-            ).get("Code")
+            error_code = exc.response.get("Error", {}).get("Code")
 
             if error_code in ("404", "NoSuchKey", "NotFound"):
                 return None
 
-            raise RuntimeError(
-                f"Could not verify S3 object: {exc}"
-            ) from exc
-
-
-
+            raise RuntimeError(f"Could not verify S3 object: {exc}") from exc
 
 
 s3_storage = S3StorageService()

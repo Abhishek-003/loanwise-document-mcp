@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 from sqlalchemy import (
@@ -75,7 +74,6 @@ class Document(Base):
     )
 
 
-
 class DocumentPage(Base):
     __tablename__ = "document_pages"
 
@@ -115,7 +113,6 @@ class DocumentPage(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
-
 
     extraction_method: Mapped[str] = mapped_column(
         String(20),

@@ -1,4 +1,3 @@
-
 import logging
 import re
 from pathlib import Path
@@ -135,8 +134,6 @@ def list_documents_endpoint(
     return list_documents(db, application_id)
 
 
-
-
 @router.post(
     "/{document_id}/upload/complete",
     response_model=DocumentResponse,
@@ -177,7 +174,3 @@ async def complete_upload_endpoint(
             status_code=500,
             detail="Could not complete document upload",
         ) from exc
-
-
-
-

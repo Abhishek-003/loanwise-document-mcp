@@ -1,4 +1,3 @@
-
 import uuid
 
 from procrastinate.exceptions import AlreadyEnqueued
@@ -13,22 +12,14 @@ def get_document(
     db: Session,
     document_id: int,
 ):
-    return (
-        db.query(Document)
-        .filter(Document.id == document_id)
-        .first()
-    )
+    return db.query(Document).filter(Document.id == document_id).first()
 
 
 def list_documents(
     db: Session,
     application_id: str,
 ):
-    return (
-        db.query(Document)
-        .filter(Document.application_id == application_id)
-        .all()
-    )
+    return db.query(Document).filter(Document.application_id == application_id).all()
 
 
 def get_document_by_idempotency_key(
@@ -44,7 +35,6 @@ def get_document_by_idempotency_key(
         )
         .first()
     )
-
 
 
 async def initiate_document_upload(
@@ -88,10 +78,7 @@ async def initiate_document_upload(
     # 2. Generate a unique S3 object key
     document_uuid = uuid.uuid4()
 
-    storage_path = (
-        f"applications/{application_id}/documents/"
-        f"{document_uuid}.pdf"
-    )
+    storage_path = f"applications/{application_id}/documents/{document_uuid}.pdf"
 
     # 3. Generate the presigned upload URL
     upload_url = await s3_storage.generate_upload_url(
@@ -122,7 +109,6 @@ async def initiate_document_upload(
         raise
 
 
-
 async def delete_document(
     db: Session,
     document_id: int,
@@ -137,9 +123,7 @@ async def delete_document(
         return None
 
     # Delete from S3 first
-    await s3_storage.delete_file(
-        document.storage_path
-    )
+    await s3_storage.delete_file(document.storage_path)
 
     try:
         db.delete(document)
@@ -150,7 +134,6 @@ async def delete_document(
     except Exception:
         db.rollback()
         raise
-
 
 
 async def complete_document_upload(
@@ -166,9 +149,7 @@ async def complete_document_upload(
         raise ValueError("Document is not awaiting upload")
 
     if document.status == "PENDING_UPLOAD":
-        metadata = await s3_storage.get_object_metadata(
-            document.storage_path
-        )
+        metadata = await s3_storage.get_object_metadata(document.storage_path)
 
         if metadata is None:
             raise ValueError("Uploaded file not found in S3")

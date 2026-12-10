@@ -1,4 +1,3 @@
-
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database.session import SessionLocal
@@ -29,9 +28,7 @@ async def process_document(document_id: int):
         )
 
         if document is None:
-            raise ValueError(
-                f"Document {document_id} not found"
-            )
+            raise ValueError(f"Document {document_id} not found")
 
         # 2. Mark document as processing
         update_document_status(
@@ -41,23 +38,17 @@ async def process_document(document_id: int):
         )
 
         # 3. Download PDF from S3
-        pdf_bytes = await s3_storage.download_file(
-            document.storage_path
-        )
+        pdf_bytes = await s3_storage.download_file(document.storage_path)
 
         # 4. Validate PDF signature
         if not pdf_bytes.startswith(b"%PDF-"):
-            raise ValueError(
-                "Uploaded file is not a valid PDF"
-            )
+            raise ValueError("Uploaded file is not a valid PDF")
 
         # 5. Extract text page by page
         pages = extract_pdf_text(pdf_bytes)
 
         if not pages:
-            raise ValueError(
-                "No pages found in the PDF"
-            )
+            raise ValueError("No pages found in the PDF")
 
         # 6. Save extracted pages
         save_extracted_pages(

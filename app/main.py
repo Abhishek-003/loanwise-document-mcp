@@ -19,7 +19,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         mcp_app.lifespan(application),
         procrastinate_app.open_async(),
     ):
-        yield                                 # 3. app runs
+        yield  # 3. app runs
 
 
 # Create FastAPI application with MCP lifespan

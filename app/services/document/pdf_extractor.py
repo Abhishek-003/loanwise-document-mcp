@@ -1,4 +1,3 @@
-
 from typing import cast
 
 import pymupdf
@@ -26,14 +25,14 @@ def extract_pdf_text(pdf_bytes: bytes) -> list[dict]:
                     page.get_text("text"),
                 ).strip()
 
-                pages.append({
-                    "page_number": page_index + 1,
-                    "text": extracted_text,
-                    "char_count": len(extracted_text),
-                    "extraction_method": (
-                        "native" if extracted_text else "blank"
-                    ),
-                })
+                pages.append(
+                    {
+                        "page_number": page_index + 1,
+                        "text": extracted_text,
+                        "char_count": len(extracted_text),
+                        "extraction_method": ("native" if extracted_text else "blank"),
+                    }
+                )
 
         finally:
             pdf_document.close()
@@ -41,6 +40,4 @@ def extract_pdf_text(pdf_bytes: bytes) -> list[dict]:
         return pages
 
     except Exception as exc:
-        raise ValueError(
-            f"PDF text extraction failed: {exc}"
-        ) from exc
+        raise ValueError(f"PDF text extraction failed: {exc}") from exc
