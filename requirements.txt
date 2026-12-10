@@ -6,19 +6,12 @@ pydantic-settings
 
 boto3
 pymupdf
-pytesseract
-Pillow
 
-google-genai
-
-chromadb
-
-rank-bm25
+sqlalchemy
+psycopg[binary]
+procrastinate[psycopg]
 
 pytest
 pytest-asyncio
 httpx
 ruff
-
-sqlalchemy
-psycopg[binary]

@@ -1,0 +1,36 @@
+
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: loanwise-document-api
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: loanwise-document-worker
+
+    command:
+      - python
+      - -m
+      - procrastinate
+      - --app=app.queue.app.app
+      - worker
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
