@@ -13,7 +13,7 @@ on:
       - 'scripts/**'
       - 'requirements.txt'
       - 'Dockerfile'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/ci.yaml'
 
   # Run CI when PR targets main or any release branch
   pull_request:
@@ -27,7 +27,7 @@ on:
       - 'scripts/**'
       - 'requirements.txt'
       - 'Dockerfile'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/ci.yaml'
 
   # Allow manual execution
   workflow_dispatch:
@@ -44,11 +44,11 @@ jobs:
     steps:
       # Checkout repository
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Setup Python
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -63,17 +63,25 @@ jobs:
 
       # Lint Python code
       - name: Run Ruff
-        run: ruff check app workers tests
+        run: ruff check app
 
       # Check code formatting
       - name: Check formatting
-        run: ruff format --check app workers tests
+        run: ruff format --check app
 
       # Execute tests
       - name: Run tests
         env:
           ENVIRONMENT: test
-        run: pytest -v tests/
+          DB_HOST: localhost
+          DB_PORT: "5432"
+          DB_NAME: loanwise_test
+          DB_USER: test
+          DB_PASSWORD: test
+          AWS_ACCESS_KEY_ID: ci-placeholder
+          AWS_SECRET_ACCESS_KEY: ci-placeholder
+          S3_BUCKET_NAME: loanwise-test
+        run: pytest -v app/tests/
 
   docker-build:
     name: Docker Build
@@ -82,7 +90,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Build Docker image
       - name: Build Docker image
