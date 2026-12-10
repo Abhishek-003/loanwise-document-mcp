@@ -73,6 +73,14 @@ jobs:
       - name: Run tests
         env:
           ENVIRONMENT: test
+          DB_HOST: localhost
+          DB_PORT: "5432"
+          DB_NAME: loanwise_test
+          DB_USER: test
+          DB_PASSWORD: test
+          AWS_ACCESS_KEY_ID: ci-placeholder
+          AWS_SECRET_ACCESS_KEY: ci-placeholder
+          S3_BUCKET_NAME: loanwise-test
         run: pytest -v app/tests/
 
   docker-build:

@@ -5,3 +5,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
